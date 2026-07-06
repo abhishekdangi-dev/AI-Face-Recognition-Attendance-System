@@ -2,4 +2,6 @@ from django.apps import AppConfig
 
 
 class RecognitionConfig(AppConfig):
-    name = 'recognition'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "recognition"
+    verbose_name = "Face Recognition Attendance System"

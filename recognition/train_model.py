@@ -1,54 +1,103 @@
 import os
 import cv2
+import pickle
 import numpy as np
 from PIL import Image
-import pickle
 
-dataset_path = "recognition/dataset"
-trainer_path = "recognition/trainer"
+# =====================================
+# Paths
+# =====================================
 
-recognizer = cv2.face.LBPHFaceRecognizer_create()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATASET_DIR = os.path.join(BASE_DIR, "dataset")
+TRAINER_DIR = os.path.join(BASE_DIR, "trainer")
+
+os.makedirs(TRAINER_DIR, exist_ok=True)
+
+# =====================================
+# Face Recognizer
+# =====================================
+
+recognizer = cv2.face.LBPHFaceRecognizer_create(
+    radius=1,
+    neighbors=8,
+    grid_x=8,
+    grid_y=8
+)
 
 faces = []
-ids = []
+labels = []
 
 label_ids = {}
 current_id = 0
 
-for person in os.listdir(dataset_path):
+# =====================================
+# Read Dataset
+# =====================================
 
-    person_path = os.path.join(dataset_path, person)
+for person in sorted(os.listdir(DATASET_DIR)):
+
+    person_path = os.path.join(DATASET_DIR, person)
 
     if not os.path.isdir(person_path):
         continue
 
-    if person not in label_ids:
-        label_ids[person] = current_id
-        current_id += 1
+    label_ids[person] = current_id
 
-    label = label_ids[person]
+    for image in os.listdir(person_path):
 
-    for image_name in os.listdir(person_path):
+        image_path = os.path.join(person_path, image)
 
-        image_path = os.path.join(person_path, image_name)
+        try:
 
-        img = Image.open(image_path).convert("L")
-        img_numpy = np.array(img, "uint8")
+            pil_image = Image.open(image_path).convert("L")
 
-        faces.append(img_numpy)
-        ids.append(label)
+            image_np = np.array(pil_image, dtype="uint8")
+
+            faces.append(image_np)
+
+            labels.append(current_id)
+
+        except Exception as e:
+
+            print(f"Skipped : {image_path}")
+
+    current_id += 1
+
+# =====================================
+# Check Images
+# =====================================
 
 if len(faces) == 0:
-    print("No training images found!")
+
+    print("\nNo training images found.")
     exit()
 
-recognizer.train(faces, np.array(ids))
+# =====================================
+# Train Model
+# =====================================
 
-os.makedirs(trainer_path, exist_ok=True)
-recognizer.save(os.path.join(trainer_path, "trainer.yml"))
+print("\nTraining Started...")
 
-with open(os.path.join(trainer_path, "labels.pkl"), "wb") as f:
-    pickle.dump(label_ids, f)
+recognizer.train(faces, np.array(labels))
 
-print("Model Trained Successfully!")
-print(label_ids)
+trainer_file = os.path.join(TRAINER_DIR, "trainer.yml")
+
+recognizer.save(trainer_file)
+
+label_file = os.path.join(TRAINER_DIR, "labels.pkl")
+
+with open(label_file, "wb") as file:
+    pickle.dump(label_ids, file)
+
+# =====================================
+# Done
+# =====================================
+
+print("\n===================================")
+print("Model Trained Successfully")
+print("===================================")
+print(f"Students Trained : {len(label_ids)}")
+print(f"Images Used      : {len(faces)}")
+print("Trainer Saved Successfully")
+print("===================================")
