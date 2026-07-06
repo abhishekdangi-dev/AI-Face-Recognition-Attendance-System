@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition Attendance System</title>
+
+    <style>
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+        }
+
+        h1{
+            margin-top:50px;
+            font-size:45px;
+        }
+
+        .box{
+            margin-top:80px;
+        }
+
+        button{
+            width:250px;
+            height:60px;
+            margin:15px;
+            border:none;
+            border-radius:10px;
+            font-size:20px;
+            cursor:pointer;
+            background:#2563eb;
+            color:white;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Face Recognition Attendance System</h1>
+
+<div class="box">
+
+    <button onclick="window.location.href='/register/'">
+        Register Student
+    </button>
+
+    <button onclick="window.location.href='/train/'">
+        Train Model
+    </button>
+
+    <button onclick="window.location.href='/attendance/'">
+        Take Attendance
+    </button>
+
+    <button onclick="window.location.href='/records/'">
+        Attendance Records
+    </button>
+
+</div>
+
+</body>
+</html>

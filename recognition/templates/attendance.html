@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+
+    <style>
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+        }
+
+        h1{
+            margin-top:30px;
+        }
+
+        table{
+            margin:auto;
+            margin-top:40px;
+            border-collapse:collapse;
+            width:60%;
+            background:white;
+            color:black;
+        }
+
+        th, td{
+            border:1px solid #000;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        button{
+            margin-top:30px;
+            width:150px;
+            height:40px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+            border-radius:6px;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Attendance Records</h1>
+
+<table>
+    <tr>
+        <th>Student ID</th>
+        <th>Time</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row.0 }}</td>
+        <td>{{ row.1 }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<button onclick="window.location.href='/'">Back</button>
+
+</body>
+</html>
